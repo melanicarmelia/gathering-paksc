@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Natal Perkantas Banten</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Century Gothic", Arial, sans-serif;
+        background: black;
+        overflow: auto;
+      }
+
+      .container {
+        position: relative;
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      .background {
+        width: 100%;
+        display: block;
+      }
+
+      /* TEKS PEMBUKA — 17% */
+      .text-container {
+        position: absolute;
+        top: 10%;
+        left: 5%;
+        right: 5%;
+        padding: 0 10%;
+        text-align: center;
+        opacity: 0;
+        animation: fadeInUp 1.5s ease forwards 0.5s;
+        z-index: 3;
+      }
+
+      .text-container h1 {
+        font-size: clamp(1rem, 4.5vw, 1.2rem);
+        color: #795C34;
+        line-height: 1.4;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+      }
+
+      .nama {
+        font-weight: bold;
+      }
+
+      /* OVERLAY */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        animation: fadeInUp 1.2s ease forwards 2s;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+      }
+
+      /* TOMBOL — 67%, di tengah */
+      .actions {
+        position: absolute;
+        top: 77%;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        opacity: 0;
+        animation: fadeInUp 1s ease forwards 2.6s;
+        z-index: 5;
+      }
+
+      /* TOMBOL TUNGGAL - ukuran sesuai teks */
+      .btn {
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: none;
+        background: #34a853; /* Warna hijau Google */
+        color: #fff;
+        font-size: clamp(0.8rem, 3vw, 1rem);
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.3s;
+      }
+
+      .btn:hover {
+        background: #2d9249;
+      }
+
+      .btnForm {
+        padding: 12px 24px;
+        border-radius: 8px;
+        border: none;
+        background: #7248b9; /* Warna ungu */
+        color: #fff;
+        font-size: clamp(0.8rem, 3vw, 1rem);
+        font-weight: 600;
+        cursor: pointer;
+        text-align: center;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-block;
+        transition: background-color 0.3s;
+      }
+
+      .btnForm:hover {
+        background: #462979;
+      }
+
+      /* MAPS TEPAT DI BAWAH TOMBOL */
+      .maps-container {
+        position: absolute;
+        top: calc(77% + 65px);
+        left: 5%;
+        right: 5%;
+        margin: auto;
+        max-width: 350px;
+        height: 150px;
+        background: white;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        animation: fadeInUp 1.2s ease forwards 3s;
+        z-index: 5;
+      }
+
+      .maps-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+
+      /* MOBILE */
+      @media (max-width: 480px) {
+        .actions {
+          top: 77%;
+        }
+        .maps-container {
+          top: calc(77% + 70px);
+          max-width: 250px;
+          height: 110px;
+        }
+      }
+
+      /* ANIMASI */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <img src="background.png" class="background" />
+
+      <div class="text-container">
+        <h1>
+          Shalom <span class="nama" id="namaTamu"></span>,<br />
+          Kami mengundangmu hadir dalam
+        </h1>
+      </div>
+
+      <!-- TOMBOL TUNGGAL DI TENGAH -->
+      <div class="actions">
+        <a id="addToGoogleCalendar" class="btn" target="_blank"
+          >Tambahkan ke Google Kalender</a
+        >
+        <a id="goToForm" class="btnForm" target="_blank"
+          >Konfirmasi Kehadiran</a
+        >
+      </div>
+
+      <img src="overlay.png" class="overlay" />
+
+      <!-- MAPS -->
+      <div class="maps-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126974.63304390338!2d105.96014800027766!3d-6.000603839517963!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e418dcddbf6492f%3A0x10531d8c36c5014e!2sBintang%20Laguna!5e0!3m2!1sen!2sid!4v1765872725964!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+
+    <script>
+      /* NAMA TAMU */
+      function gantiNamaDariParameter() {
+        const p = new URLSearchParams(location.search);
+        const nama = p.get("nama");
+        document.getElementById("namaTamu").textContent = nama
+          ? decodeURIComponent(nama)
+          : "";
+      }
+
+      /* DATA EVENT */
+      const eventInfo = {
+        title: "Gathering PAK SC",
+        location: "Bintang Laguna - Cilegon",
+        mapUrl:
+          "https://maps.app.goo.gl/kPEASkiQYwT3ZJEt5",
+        start: "2025-12-20T16:00:00",
+        end: "2025-12-20T19:00:00",
+        tz: "Asia/Jakarta",
+        description:
+          "Undangan Gathering PAK SC - Perkantas Banten. Mari bersama-sama merayakan kelahiran Yesus Kristus.",
+      };
+
+      function pad(n) {
+        return String(n).padStart(2, "0");
+      }
+
+      function formatForGoogleCalendar(date) {
+        const d = new Date(date);
+        return (
+          d.getFullYear() +
+          pad(d.getMonth() + 1) +
+          pad(d.getDate()) +
+          "T" +
+          pad(d.getHours()) +
+          pad(d.getMinutes()) +
+          pad(d.getSeconds())
+        );
+      }
+
+      window.onload = () => {
+        gantiNamaDariParameter();
+
+        // url gform
+        const formUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdteTq-B5yPJyy23MkK7MB60LKddDO3GIYsLWz_o_ToMyMxhA/viewform?";
+        const nameFieldKey = "entry.1498135098"; // dari prefilled link
+
+        // contoh nama dari database / URL / JWT / dsb
+        const guestName = document.getElementById("namaTamu").textContent;
+
+        // harus di-encode untuk aman di URL
+        const url = `${formUrl}&${nameFieldKey}=${encodeURIComponent(
+          guestName
+        )}`;
+
+        // lalu pakai url ini untuk href button/anchor
+        // <a href={url} target="_blank">Isi Form</a>
+
+        // Membuat URL Google Calendar
+        const googleCalendarUrl =
+          "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+          "&text=" +
+          encodeURIComponent(eventInfo.title) +
+          "&dates=" +
+          formatForGoogleCalendar(eventInfo.start) +
+          "/" +
+          formatForGoogleCalendar(eventInfo.end) +
+          "&ctz=" +
+          encodeURIComponent(eventInfo.tz) +
+          "&location=" +
+          encodeURIComponent(eventInfo.location) +
+          "&details=" +
+          encodeURIComponent(
+            eventInfo.description + "\n\nLokasi: " + eventInfo.mapUrl
+          ) +
+          "&sprop=" +
+          encodeURIComponent("website:" + window.location.href) +
+          "&sprop=name:" +
+          encodeURIComponent("Undangan Natal Perkantas Banten");
+
+        // Set href tombol ke URL Google Calendar
+        document.getElementById("addToGoogleCalendar").href = googleCalendarUrl;
+        document.getElementById("goToForm").href = url;
+      };
+    </script>
+  </body>
+</html>
